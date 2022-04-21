@@ -3,7 +3,7 @@ This page will go over them so allowing you to get an idea of what you can easil
 
 ## Zombie Vars
 
-Zombie vars are initialized and set by ```maps/mp/zombies/_zm_utility::set_zombie_var( var, value, is_float, column, is_team_based )``` and are stored in an array called level.zombie_vars. The ```is_team_based``` argument indicates whether the zombie var is also an array where each team gets a different value. Zombie vars are also used to store powerup values. Zombie vars are useful for storing and accessing data controlling certain aspects of the game.
+Zombie vars are initialized and set by ```maps/mp/zombies/_zm_utility::set_zombie_var( var, value, is_float, column, is_team_based )``` and are stored in an array called level.zombie_vars. The ```is_team_based``` argument indicates whether the zombie var is also an array where each team gets a different value. Zombie vars are useful for storing and accessing data controlling certain aspects of the game.
 
 A list of all zombie vars and their default values is below. All zombie vars can be set from an init() function in a custom script.
 
@@ -88,26 +88,48 @@ level.zombie_vars[ "zombie_powerup_bonfire_sale_time" ] = 30;
 level.zombie_vars[ "zombie_powerup_drop_increment" ] = 2000;
 //Starting value for the guaranteed powerup drop formula. Lower values causes powerups to drop very often until
 level.zombie_vars[ "zombie_powerup_drop_max_per_round" ] = 4;
+//Maximum number of powerups that can drop per round.
 level.zombie_vars[ "zombie_powerup_fire_sale_on" ] = false;
+//Stores whether firesale is active.
 level.zombie_vars[ "zombie_powerup_fire_sale_time" ] = 30;
+//Stores the current duration of a firesale powerup. Manually setting this won't change the effective duration.
 level.zombie_vars[ "zombie_score_bonus_burn" ] = 10;
+//Part of unused flamethrower related code.
 level.zombie_vars[ "zombie_score_bonus_head" ] = 50;
+//Flat increase for the points formula when getting a head shot kill.
 level.zombie_vars[ "zombie_score_bonus_melee" ] = 80;
+//Flat increase for the points formula when getting a melee kill.
 level.zombie_vars[ "zombie_score_bonus_neck" ] = 20;
+//Flat increase for the points formula when getting a neck kill.
 level.zombie_vars[ "zombie_score_bonus_torso" ] = 10;
+//Flat increase for the points formula when getting a torso kill.
 level.zombie_vars[ "zombie_score_damage_light" ] = 10;
+//Unused
 level.zombie_vars[ "zombie_score_damage_normal" ] = 10;
+//Points earned for damaging a zombie.
 level.zombie_vars[ "zombie_score_kill_1p_team" ] = 0;
+//Part of unused team points feature.
 level.zombie_vars[ "zombie_score_kill_1player" ] = 50;
+//Base points for the points formula for killing a zombie. Only used when there is only one player in the match.
 level.zombie_vars[ "zombie_score_kill_2p_team" ] = 0;
+//Part of unused team points feature.
 level.zombie_vars[ "zombie_score_kill_2player" ] = 50;
+//Base points for the points formula for killing a zombie. Only used when there is two players in the match.
 level.zombie_vars[ "zombie_score_kill_3p_team" ] = 0;
+//Part of unused team points feature.
 level.zombie_vars[ "zombie_score_kill_3player" ] = 50;
+//Base points for the points formula for killing a zombie. Only used when there is three players in the match.
 level.zombie_vars[ "zombie_score_kill_4p_team" ] = 0;
+//Part of unused team points feature.
 level.zombie_vars[ "zombie_score_kill_4player" ] = 50;
+//Base points for the points formula for killing a zombie. Always used when there are four or more players in a match.
 level.zombie_vars[ "zombie_spawn_delay" ] = 2.0;
+//Time in seconds before a new zombie can be spawned. Min delay is 0.08, but in the spawn function wait_network_frame() causes the delay to be
+0.18 actual seconds.
 level.zombie_vars[ "zombie_timer_offset" ] = 350;
+//Used by the max ammo powerup for the hud message.
 level.zombie_vars[ "zombie_timer_offset_interval" ] = 30;
+//Used by the max ammo powerup for the hud message.
 level.zombie_vars[ "zombie_use_failsafe" ] = true;
 //Whether a zombie will be respawned if they end up in the same spot they were at 30 seconds ago.
 level.zombie_vars[ "zombify_player" ] = false;
