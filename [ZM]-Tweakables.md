@@ -9,6 +9,7 @@ Zombie vars are initialized and set by ```maps/mp/zombies/_zm_utility::set_zombi
 level.zombie_vars[ "allies" ][ "zombie_insta_kill" ] = 0; //Stores whether insta kill powerup effect is currently active for the allies team
 level.zombie_vars[ "allies" ][ "zombie_point_scalar" ] = 0; //Stores the current points multiplier for the allies team.
 level.zombie_vars[ "allies" ][ "zombie_point_scalar" ] = 0;
+level.zombie_vars[ "allies" ][ "zombie_point_scalar" ] = 0;
 level.zombie_vars[ "axis" ][ "zombie_insta_kill" ] = 0; //Stores whether insta kill powerup effect is currently active for the axis team
 
 ```
