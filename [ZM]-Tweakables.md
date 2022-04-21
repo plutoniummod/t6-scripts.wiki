@@ -135,3 +135,7 @@ level.zombie_vars[ "zombie_use_failsafe" ] = true;
 level.zombie_vars[ "zombify_player" ] = false;
 //Prototype feature to Turned gametype.
 ```
+
+## Function Overrides
+
+Function overrides are functions stored as a variable allowing you to override them by pointing the variable to a new function. Using a function pointer will allow you to easily modify more of the game's mechanics by writing your own code or simply modifying the values of local variables.
