@@ -5,52 +5,90 @@ This page will go over them so allowing you to get an idea of what you can easil
 
 Zombie vars are initialized and set by ```maps/mp/zombies/_zm_utility::set_zombie_var( var, value, is_float, column, is_team_based )``` and are stored in an array called level.zombie_vars. The ```is_team_based``` argument indicates whether the zombie var is also an array where each team gets a different value. Zombie vars are also used to store powerup values. Zombie vars are useful for storing and accessing data controlling certain aspects of the game.
 
-A list of all zombie vars and their default values is below.
+A list of all zombie vars and their default values is below. All zombie vars can be set from an init() function in a custom script.
 
 ```
 Team Vars:
-level.zombie_vars[ "allies" ][ "zombie_insta_kill" ] = false; //Stores whether insta kill powerup effect is currently active for the allies team.
-level.zombie_vars[ "allies" ][ "zombie_point_scalar" ] = 1; //Stores the current points multiplier for the allies team.
-level.zombie_vars[ "allies" ][ "zombie_powerup_insta_kill_on" ] = false; //Stores whether insta kill is active for the allies team for hud purposes.
-level.zombie_vars[ "allies" ][ "zombie_powerup_insta_kill_time" ] = 30; //Stores the current duration of an insta kill powerup for the allies team. Manually setting this won't change the effective duration.
-level.zombie_vars[ "allies" ][ "zombie_powerup_point_doubler_on" ] = false; //Stores whether double points is active for the allies team for hud purposes.
-level.zombie_vars[ "allies" ][ "zombie_powerup_point_doubler_time" ] = 30; //Stores the current duration of a double points powerup for the allies team. Manually setting this won't change the effective duration.
-level.zombie_vars[ "axis" ][ "zombie_insta_kill" ] = false; //Stores whether insta kill powerup effect is currently active for the axis team.
-level.zombie_vars[ "axis" ][ "zombie_point_scalar" ] = 1; //Stores the current points multiplier for the axis team.
-level.zombie_vars[ "axis" ][ "zombie_powerup_insta_kill_on" ] = false; //Stores whether insta kill is active for the axis team for hud purposes.
-level.zombie_vars[ "axis" ][ "zombie_powerup_insta_kill_time" ] = 30; //Stores the current duration of an insta kill powerup for the axis team. Manually setting this won't change the effective duration.
-level.zombie_vars[ "axis" ][ "zombie_powerup_point_doubler_on" ] = false; //Stores whether double points is active for the axis team for hud purposes.
-level.zombie_vars[ "axis" ][ "zombie_powerup_point_doubler_time" ] = 30; //Stores the current duration of a double points powerup for the axis team. Manually setting this won't change the effective duration.
+level.zombie_vars[ "allies" ][ "zombie_insta_kill" ] = false; 
+//Stores whether insta kill powerup effect is currently active for the allies team.
+level.zombie_vars[ "allies" ][ "zombie_point_scalar" ] = 1; 
+//Stores the current points multiplier for the allies team.
+level.zombie_vars[ "allies" ][ "zombie_powerup_insta_kill_on" ] = false; 
+//Stores whether insta kill is active for the allies team for hud purposes.
+level.zombie_vars[ "allies" ][ "zombie_powerup_insta_kill_time" ] = 30; 
+//Stores the current duration of an insta kill powerup for the allies team. Manually setting this won't change the effective duration.
+level.zombie_vars[ "allies" ][ "zombie_powerup_point_doubler_on" ] = false; 
+//Stores whether double points is active for the allies team for hud purposes.
+level.zombie_vars[ "allies" ][ "zombie_powerup_point_doubler_time" ] = 30; 
+//Stores the current duration of a double points powerup for the allies team. Manually setting this won't change the effective duration.
+level.zombie_vars[ "axis" ][ "zombie_insta_kill" ] = false; 
+//Stores whether insta kill powerup effect is currently active for the axis team.
+level.zombie_vars[ "axis" ][ "zombie_point_scalar" ] = 1; 
+//Stores the current points multiplier for the axis team.
+level.zombie_vars[ "axis" ][ "zombie_powerup_insta_kill_on" ] = false; 
+//Stores whether insta kill is active for the axis team for hud purposes.
+level.zombie_vars[ "axis" ][ "zombie_powerup_insta_kill_time" ] = 30; 
+//Stores the current duration of an insta kill powerup for the axis team. Manually setting this won't change the effective duration.
+level.zombie_vars[ "axis" ][ "zombie_powerup_point_doubler_on" ] = false; 
+//Stores whether double points is active for the axis team for hud purposes.
+level.zombie_vars[ "axis" ][ "zombie_powerup_point_doubler_time" ] = 30; 
+//Stores the current duration of a double points powerup for the axis team. Manually setting this won't change the effective duration.
 
 Normal Vars:
-level.zombie_vars[ "below_world_check" ] = -1000; //If an actor goes below this value in the z coordinate that zombie will be respawned.
-level.zombie_vars[ "dog_fire_trail_percent" ] = 50; //Chance that a hellhound will spawn with the fire effect.
-level.zombie_vars[ "game_start_delay" ] = 0; //Time the game will wait for the first round to start.
-level.zombie_vars[ "penalty_died" ] = 0.0; //Player loses this percentage of points when they die.
-level.zombie_vars[ "penalty_downed" ] = 0.05; //Player loses this percentage of points when they down. Reviver gets these points on revive.
-level.zombie_vars[ "penalty_no_revive" ] = 0.1; //Alive players on a team lose this percentage of points when a player dies.
-level.zombie_vars[ "spectators_respawn" ] = true; //When false players do not respawn at the end of a round.
-level.zombie_vars[ "starting_lives" ] = 0; //Unused
-level.zombie_vars[ "zombie_ai_per_player" ] = 6; //A part of the formula for determining the amount of zombies per round. Acts as a multiplier.
-level.zombie_vars[ "zombie_between_round_time" ] = 10; //Delay between rounds before new zombies can spawn.
-level.zombie_vars[ "zombie_drop_item" ] = false; //When true the next zombie killed will drop a powerup. Set to false when a powerup drops this way.
-level.zombie_vars[ "zombie_flame_dmg_point_delay" ] = 500; //Part of unused flamethrower related code.
-level.zombie_vars[ "zombie_health_increase" ] = 100; //Flat amount of health gained as a part of the zombie health formula. Only applies to the first ten rounds of zombies spawned.
-level.zombie_vars[ "zombie_health_increase_multiplier" ] = 0.1; //Exponential multiplier of health for the zombie health formula. Applies to rounds after ten.
-level.zombie_vars[ "zombie_health_start" ] = 150; //Starting health for zombies spawned and the zombie health formula.
-level.zombie_vars[ "zombie_intermission_time" ] = 15; //Delay after the end game intermission starts and leads into the fade to black.
-level.zombie_vars[ "zombie_max_ai" ] = 24; //Part of the zombies per round formula. Acts as the base value.
-level.zombie_vars[ "zombie_move_speed_multiplier" ] = 8; //A part of the zombie speed up formula. Acts as a multiplier. Used when the gametype setting "zmDifficulty" is 1.
-level.zombie_vars[ "zombie_move_speed_multiplier_easy" ] = 2; //A part of the zombie speed up formula. Acts as a multiplier. Used when the gametype setting "zmDifficulty" is 0.
-level.zombie_vars[ "zombie_new_runner_interval" ] = 10; //Unused
-level.zombie_vars[ "zombie_perk_cost" ] = 2000; //Failsafe price for unknown perks.
-level.zombie_vars[ "zombie_perk_juggernaut_health" ] = 250; //Health set for the Juggernog perk.
-level.zombie_vars[ "zombie_perk_juggernaut_health_upgrade" ] = 190; //Health set for the Juggernog perma perk. Stacks with normal Juggernog.
-level.zombie_vars[ "zombie_powerup_bonfire_sale_on" ] = 0;
+level.zombie_vars[ "below_world_check" ] = -1000; 
+//If an actor goes below this value in the z coordinate that zombie will be respawned.
+level.zombie_vars[ "dog_fire_trail_percent" ] = 50; 
+//Chance that a hellhound will spawn with the fire effect.
+level.zombie_vars[ "game_start_delay" ] = 0; 
+//Time the game will wait for the first round to start.
+level.zombie_vars[ "penalty_died" ] = 0.0; 
+//Player loses this percentage of points when they die.
+level.zombie_vars[ "penalty_downed" ] = 0.05; 
+//Player loses this percentage of points when they down. Reviver gets these points on revive.
+level.zombie_vars[ "penalty_no_revive" ] = 0.1; 
+//Alive players on a team lose this percentage of points when a player dies.
+level.zombie_vars[ "spectators_respawn" ] = true; 
+//When false players do not respawn at the end of a round.
+level.zombie_vars[ "starting_lives" ] = 0; 
+//Unused
+level.zombie_vars[ "zombie_ai_per_player" ] = 6; 
+//A part of the formula for determining the amount of zombies per round. Acts as a multiplier.
+level.zombie_vars[ "zombie_between_round_time" ] = 10; 
+//Delay between rounds before new zombies can spawn.
+level.zombie_vars[ "zombie_drop_item" ] = false; 
+//When true the next zombie killed will drop a powerup. Set to false when a powerup drops this way.
+level.zombie_vars[ "zombie_flame_dmg_point_delay" ] = 500; 
+//Part of unused flamethrower related code.
+level.zombie_vars[ "zombie_health_increase" ] = 100; 
+//Flat amount of health gained as a part of the zombie health formula. Only applies to the first ten rounds of zombies spawned.
+level.zombie_vars[ "zombie_health_increase_multiplier" ] = 0.1; 
+//Exponential multiplier of health for the zombie health formula. Applies to rounds after ten.
+level.zombie_vars[ "zombie_health_start" ] = 150; 
+//Starting health for zombies spawned and the zombie health formula.
+level.zombie_vars[ "zombie_intermission_time" ] = 15; 
+//Delay after the end game intermission starts and leads into the fade to black.
+level.zombie_vars[ "zombie_max_ai" ] = 24; 
+//Part of the zombies per round formula. Acts as the base value.
+level.zombie_vars[ "zombie_move_speed_multiplier" ] = 8; 
+//A part of the zombie speed up formula. Acts as a multiplier. Used when the gametype setting "zmDifficulty" is 1.
+level.zombie_vars[ "zombie_move_speed_multiplier_easy" ] = 2; 
+//A part of the zombie speed up formula. Acts as a multiplier. Used when the gametype setting "zmDifficulty" is 0.
+level.zombie_vars[ "zombie_new_runner_interval" ] = 10; 
+//Unused
+level.zombie_vars[ "zombie_perk_cost" ] = 2000; 
+//Failsafe price for unknown perks.
+level.zombie_vars[ "zombie_perk_juggernaut_health" ] = 250; 
+//Health set for the Juggernog perk.
+level.zombie_vars[ "zombie_perk_juggernaut_health_upgrade" ] = 190; 
+//Health set for the Juggernog perma perk. Stacks with normal Juggernog.
+level.zombie_vars[ "zombie_powerup_bonfire_sale_on" ] = false;
+//Part of an unused feature.
 level.zombie_vars[ "zombie_powerup_bonfire_sale_time" ] = 30;
+//Part of an unused feature.
 level.zombie_vars[ "zombie_powerup_drop_increment" ] = 2000;
+//Starting value for the guaranteed powerup drop formula. Lower values causes powerups to drop very often until
 level.zombie_vars[ "zombie_powerup_drop_max_per_round" ] = 4;
-level.zombie_vars[ "zombie_powerup_fire_sale_on" ] = 0;
+level.zombie_vars[ "zombie_powerup_fire_sale_on" ] = false;
 level.zombie_vars[ "zombie_powerup_fire_sale_time" ] = 30;
 level.zombie_vars[ "zombie_score_bonus_burn" ] = 10;
 level.zombie_vars[ "zombie_score_bonus_head" ] = 50;
@@ -70,6 +108,8 @@ level.zombie_vars[ "zombie_score_kill_4player" ] = 50;
 level.zombie_vars[ "zombie_spawn_delay" ] = 2.0;
 level.zombie_vars[ "zombie_timer_offset" ] = 350;
 level.zombie_vars[ "zombie_timer_offset_interval" ] = 30;
-level.zombie_vars[ "zombie_use_failsafe" ] = 1;
-level.zombie_vars[ "zombify_player" ] = 0;
+level.zombie_vars[ "zombie_use_failsafe" ] = true;
+//Whether a zombie will be respawned if they end up in the same spot they were at 30 seconds ago.
+level.zombie_vars[ "zombify_player" ] = false;
+//Prototype feature to Turned gametype.
 ```
