@@ -75,7 +75,7 @@ code::Scr_LoadGameType()
 
 Primarily used to define sub locations for a map. Used in all maps but only Tranzit, Mob of the Dead, and Buried have more than the default location defined.
 
-## maps/mp/gametypes_zm/_callbacksetup::CodeCallback_StartGameType
+## _callbacksetup::CodeCallback_StartGameType
 
 ```
 code::Scr_StartupGameType()
