@@ -124,8 +124,8 @@ level.zombie_vars[ "zombie_score_kill_4p_team" ] = 0;
 level.zombie_vars[ "zombie_score_kill_4player" ] = 50;
 //Base points for the points formula for killing a zombie. Always used when there are four or more players in a match.
 level.zombie_vars[ "zombie_spawn_delay" ] = 2.0;
-//Time in seconds before a new zombie can be spawned. Min delay is 0.08, but in the spawn function wait_network_frame() causes the delay to be
-0.18 actual seconds.
+//Time in seconds before a new zombie can be spawned. Min delay is 0.08, but in the spawning function, wait_network_frame() causes the delay to be
+//0.18 actual seconds.
 level.zombie_vars[ "zombie_timer_offset" ] = 350;
 //Used by the max ammo powerup for the hud message.
 level.zombie_vars[ "zombie_timer_offset_interval" ] = 30;
@@ -139,3 +139,18 @@ level.zombie_vars[ "zombify_player" ] = false;
 ## Function Overrides
 
 Function overrides are functions stored as a variable allowing you to override them by pointing the variable to a new function. Using a function pointer will allow you to easily modify more of the game's mechanics by writing your own code or simply modifying the values of local variables.
+
+Function overrides sometimes vary at which times in the script load they can be overridden, and in some cases they are already being overridden by the base game. In cases where the game logic only reads from the override once, using replacefunc() to replace the function the override is pointing to is recommended. Recommended override method is indicated in the corresponding comment.
+
+```
+level.callbackactordamage = maps/mp/zombies/_zm::actor_damage_override_wrapper;
+//Best overridden with init(). This is called by code when an actor is damaged to allow script to modify the final outcome.
+//It allows easily modifying the damage and much more before damage to the actor is finalized by code.
+level.callbackactorkilled = maps/mp/zombies/_zm::actor_killed_override;
+//Best overridden with init(). This is called by code when an actor is killed to allow script to receive data about the death.
+//The actor is already dead by the time it reaches this callback. 
+level.callbackhostmigration = maps/mp/gametypes_zm/_hostmigration::callback_hostmigration; 
+//Best overridden with init(). Called when a hostmigration occurs. Not currently relevant to Plutonium.
+level.callbackhostmigrationsave = maps/mp/gametypes_zm/_hostmigration::callback_hostmigrationsave;
+//Best overridden with init(). //Called when a host migration save occurs. Default logic is blank.
+```
