@@ -1,14 +1,11 @@
 This page will describe the call order of functions for ZM. In ZM there are four entry points for starting up the game logic.
-Only notable functions are included.
+Only notable functions are included. In this example we'll use the Nuketown zombies map since it is the most barebones map in T6ZM.
 
 Key:
 code means its an engine function.
-GScr means its a GSC function defined in engine.
 The arrows and numbers indicate the depth of the call relative to the original caller.
 
 ## Gametype::main()
-
-In this example we'll use the zclassic gametype which is the one used for most story maps with an easter egg quest.
 
 ```
 code::Scr_LoadGameType()
@@ -30,8 +27,6 @@ Much of the MP scripts are unused in ZM indicating that ZM was probably rushed n
 Most of the zombies specific features are initialized by the map script not the gametype script.
 
 ## Mapname::main()
-
-In this example we'll use the Nuketown zombies map since it is the most barebones map in T6ZM.
 
 ```
 code::Scr_LoadLevel()
@@ -63,6 +58,8 @@ code::Scr_LoadLevel()
 ---3> maps\mp\zombies\_zm_weapons::init();
 ---3> maps\mp\zombies\_zm::init_function_overrides();
 ```
+
+As you can see the mapname::main() sets up most of the zombie logic.
 
 ## Mapname::gamemode_callback_setup
 
