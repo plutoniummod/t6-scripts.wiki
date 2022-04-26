@@ -1,5 +1,6 @@
 This page will describe the call order of functions for ZM. In ZM there are four entry points for starting up the game logic.
-Only notable functions are included. In this example we'll use the Nuketown zombies map since it is the most barebones map in T6ZM.
+Only notable functions are included. In map functions we'll use the Nuketown zombies map since it is the most barebones map in T6ZM.
+In gametype functions we'll use zclassic since it is the most basic gametype.
 
 Key:
 code means its an engine function.
