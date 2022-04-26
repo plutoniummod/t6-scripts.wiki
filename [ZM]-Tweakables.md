@@ -168,6 +168,18 @@ level.callbackplayermelee = maps/mp/gametypes_zm/_globallogic_player::callback_p
 //Best overridden with init(). Called when a player melees. 
 //Can be used to prevent melee hits from causing damage or making the stab sound.
 level.callbackplayermigrated = maps/mp/gametypes_zm/_globallogic_player::callback_playermigrated;
-//Best overridden with init(). 
+//Best overridden with init(). Called when a player is migrated during hostmigration.
+level.callbackstartgametype = maps/mp/gametypes_zm/_globallogic::callback_startgametype;
+//Difficult to override as the gametype::main() sets it which comes after custom_script::main(), and
+//custom_script::init() executes after this is executed. Replacefunc() is recommended instead.
+//Sets up the gametype logic.
+level.callbackvehicledamage = maps/mp/gametypes_zm/_globallogic::blank;
+//Best overridden with init(). Unused in ZM.
+level.canplayersuicide = maps/mp/gametypes_zm/_zm_gametype::canplayersuicide;
+//Best overridden with init(). Used for the suicide prompt for tombstone when in laststand.
+level._game_module_custom_spawn_init_func = maps/mp/gametypes_zm/_zm_gametype::custom_spawn_init_func;
+//Difficult to override as the mapname::main() sets it which comes after custom_script::main(), and
+//custom_script::init() executes after this is executed. Replacefunc() is recommended instead.
+//Adds some spawn functions for zombies spawners.
 
 ```
