@@ -181,5 +181,11 @@ level._game_module_custom_spawn_init_func = maps/mp/gametypes_zm/_zm_gametype::c
 //Difficult to override as the mapname::main() sets it which comes after custom_script::main(), and
 //custom_script::init() executes after this is executed. Replacefunc() is recommended instead.
 //Adds some spawn functions for zombies spawners.
+level.global_damage_func = maps/mp/zombies/_zm_spawner::zombie_damage;
+//Best overridden with init().
+//Function that executes whenever a zombie takes damage from all sources except from an ADSing player.
+level.global_damage_func_ads = maps/mp/zombies/_zm_spawner::zombie_damage_ads;
+//Best overridden with init().
+//Function that executes whenever a zombie takes damage from an ADSing player.
 
 ```
