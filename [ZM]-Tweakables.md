@@ -144,10 +144,12 @@ Function overrides sometimes vary at which times in the script load they can be 
 
 ```
 level.callbackactordamage = maps/mp/zombies/_zm::actor_damage_override_wrapper;
-//Best overridden with init(). This is called by code when an actor is damaged to allow script to modify the final outcome.
+//Best overridden with init().
+//This is called by code when an actor is damaged to allow script to modify the final outcome.
 //It allows easily modifying the damage and much more before damage to the actor is finalized by code.
 level.callbackactorkilled = maps/mp/zombies/_zm::actor_killed_override;
-//Best overridden with init(). This is called by code when an actor is killed to allow script to receive data about the death.
+//Best overridden with init().
+//This is called by code when an actor is killed to allow script to receive data about the death.
 //The actor is already dead by the time it reaches this callback. 
 level.callbackhostmigration = maps/mp/gametypes_zm/_hostmigration::callback_hostmigration; 
 //Best overridden with init(). Called when a hostmigration occurs. Not currently relevant to Plutonium.
@@ -216,4 +218,42 @@ level.round_think_func = maps/mp/zombies/_zm::round_think;
 level.round_wait_func = maps/mp/zombies/_zm::round_wait;
 //Best overridden with init().
 //Function acts as a waiter which ends when the last zombie dies allowing the round to end.
+```
+
+## Normal Globals
+
+These are variables which are attached to the level script entity and are generally useful to modify or read from.
+```
+level.default_laststandpistol = "m1911_zm";
+//Best overridden with init(). Sets the default laststand pistol for coop. 
+//This is "c96_zm" on Origins.
+level.default_solo_laststandpistol = "m1911_upgraded_zm";
+//Best overridden with init(). Sets the default laststand pistol for solo.
+//This is "c96_upgraded_zm" on Origins.
+level.dog_health = 100;
+//This gets overridden every dog round so its recommended to replacefunc() dog_health_increase() instead.
+level.perk_purchase_limit = 4;
+//Best overridden with init(). Sets the global perk purchases limit.
+//Origins uses a perk purchase limit per player for the golden shovel which has a higher priority than this one.
+level.player_out_of_playable_area_monitor = true;
+//Best overridden with init(). Enables the out of playable area monitor.
+level.player_starting_points = 500;
+//Best overridden with init(). Sets the starting points when a player joins.
+level.player_too_many_weapons_monitor = true;
+//Best overridden with init(). Enables the too many weapons monitor.
+//level.players = [];
+//Array of all the players in the match. Automatically allocated and deallocated when a player joins or leaves.
+level.round_number = 1;
+//Best overridden with init(). Requires more code to properly set the spawn rate, and speed of the zombies.
+//Current round number the match is at.
+level.scr_zm_map_start_location = "nuked";
+//The current location the map is on.
+level.scr_zm_ui_gametype = "zstandard";
+//The current gametype.
+level.scr_zm_ui_gametype_group = "zsurvival";
+//The current gamemode group.
+level.start_weapon = "m1911_zm";
+//On Origins this is "c96_zm".
+level.zombie_total = 0;
+//The max amount of zombies spawned in each round.
 ```
