@@ -187,5 +187,24 @@ level.global_damage_func = maps/mp/zombies/_zm_spawner::zombie_damage;
 level.global_damage_func_ads = maps/mp/zombies/_zm_spawner::zombie_damage_ads;
 //Best overridden with init().
 //Function that executes whenever a zombie takes damage from an ADSing player.
-
+level.onspawnplayerunified = maps/mp/gametypes_zm/_zm_gametype::onspawnplayerunified;
+//Best overridden with init().
+//Executes whenever a player is spawned. Executes different logic on subsequent spawns versus first spawn.
+level.overrideplayerdamage = maps/mp/zombies/_zm::player_damage_override;
+//Best overridden with init(). 
+//Used to override damage taken by players from all sources.
+level.player_becomes_zombie = maps/mp/zombies/_zm::zombify_player;
+//Best overridden with init().
+//Subtracts player died penalty zombie var value from all players on player death.
+//Turns self into a spectator unless zombie var "zombify_player" is true.
+level.player_too_many_weapons_monitor_func = maps/mp/zombies/_zm::player_too_many_weapons_monitor;
+//Best overridden with init().
+//Watcher that takes all players weapons and points when they exceed the weapon limit.
+//Weapon limit is two and three without and with mule kick respectively.
+level.playerlaststand_func = maps/mp/zombies/_zm::player_laststand;
+//Best overridden with init().
+//Function is called when a player is put into laststand.
+level.prevent_player_damage = maps/mp/zombies/_zm::player_prevent_damage;
+//Best overridden with init().
+//Function overrides damage dealt to another player on the same team.
 ```
