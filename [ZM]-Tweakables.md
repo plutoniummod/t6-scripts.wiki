@@ -207,4 +207,13 @@ level.playerlaststand_func = maps/mp/zombies/_zm::player_laststand;
 level.prevent_player_damage = maps/mp/zombies/_zm::player_prevent_damage;
 //Best overridden with init().
 //Function overrides damage dealt to another player on the same team.
+level.round_spawn_func = maps/mp/zombies/_zm::round_spawning;
+//Best overridden with init().
+//Function used to spawn enemies for the round. Used normally for hellhound round spawning.
+level.round_think_func = maps/mp/zombies/_zm::round_think;
+//Best overridden with init().
+//Function used to manage the round system.
+level.round_wait_func = maps/mp/zombies/_zm::round_wait;
+//Best overridden with init().
+//Function acts as a waiter which ends when the last zombie dies allowing the round to end.
 ```
