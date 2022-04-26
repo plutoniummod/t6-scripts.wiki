@@ -152,5 +152,22 @@ level.callbackactorkilled = maps/mp/zombies/_zm::actor_killed_override;
 level.callbackhostmigration = maps/mp/gametypes_zm/_hostmigration::callback_hostmigration; 
 //Best overridden with init(). Called when a hostmigration occurs. Not currently relevant to Plutonium.
 level.callbackhostmigrationsave = maps/mp/gametypes_zm/_hostmigration::callback_hostmigrationsave;
-//Best overridden with init(). //Called when a host migration save occurs. Default logic is blank.
+//Best overridden with init(). Called when a host migration save occurs. Default logic is blank.
+level.callbackplayerconnect = maps/mp/gametypes_zm/_globallogic_player::callback_playerconnect;
+//Best overridden with init(). Called when a player connects.
+level.callbackplayerdamage = maps/mp/zombies/_zm::callback_playerdamage;
+//Best overridden with init(). Called when a player takes damage.
+//Can be used to modify the damage taken or receive data about the damage instance.
+level.callbackplayerdisconnect = maps/mp/gametypes_zm/_globallogic_player::callback_playerdisconnect;
+//Best overridden with init(). Called when a player disconnects. Uses self to represent the disconnected player.
+level.callbackplayerkilled = maps/mp/zombies/_zm::player_killed_override;
+//Best overridden with init(). In ZM this is set to do nothing and instead laststand is what is used.
+level.callbackplayerlaststand = maps/mp/zombies/_zm::callback_playerlaststand;
+//Best overridden with init(). Called when a player goes into laststand, usually on taking too much damage.
+level.callbackplayermelee = maps/mp/gametypes_zm/_globallogic_player::callback_playermelee;
+//Best overridden with init(). Called when a player melees. 
+//Can be used to prevent melee hits from causing damage or making the stab sound.
+level.callbackplayermigrated = maps/mp/gametypes_zm/_globallogic_player::callback_playermigrated;
+//Best overridden with init(). 
+
 ```
